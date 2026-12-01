@@ -1,0 +1,1 @@
+{"name":"kara-awakened","version":"2.0.0","private":true,"type":"module","scripts":{"build":"node prepare-assets.mjs && vite build","check":"node --check app.js && node --check presence.js && node --check prepare-assets.mjs && node --test tests/session.test.mjs"},"dependencies":{"@flexatar/scene-runtime":"0.2.0"},"devDependencies":{"vite":"8.3.5"},"engines":{"node":">=22"}}

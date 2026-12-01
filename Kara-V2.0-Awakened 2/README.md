@@ -1,0 +1,12 @@
+# Kara V2.0 — Awakened (experimental)
+
+Use the existing **THISREALWORLD-TEST** GitHub repo and its connected Netlify test project. Do not change production.
+
+1. Extract the ZIP and upload the entire `Kara-V2.0-Awakened` folder to the root of the test repository (as a sibling of `ThisRealWorld-V1.5-Natural-Companion-STAGING`). Commit to main. The existing staging folder remains intact.
+2. In Netlify TEST project settings set Base directory = `Kara-V2.0-Awakened`, Package directory = empty, Build command = `npm run build`, Publish directory = `dist`, Functions directory = `netlify/functions` (relative to base). Save. Trigger a deploy only if needed.
+3. Existing OPENAI_API_KEY, EXPLORE_PASSCODE, KARA_MEMORY remain on the test project; don't upload them or change them. After deployment open the test site on iPhone, choose Explore, select flexatar-1.p from Files, enter your existing passcode and Invite Kara. If the animation fails but audio plays, tap Sync voice. Allow camera/microphone for conversation.
+4. To roll back, change Base directory to `ThisRealWorld-V1.5-Natural-Companion-STAGING`, clear Build command, set Publish directory to `public` and Functions directory to `netlify/functions`, then redeploy. Or restore the previous published deploy if available.
+
+The downloaded avatar file is deliberately NOT included: it is opened locally on your phone. The upstream demo scene is still used internally, but a clipped stage displays only the avatar region (calibrated to the screenshot of the 4:3 scene); if upstream changes its layout the crop may require adjustment. Lip-sync uses a clone of the existing remote WebRTC audio track, not a separate microphone. The five-minute limit and passcode are unchanged. Voice and camera frames are still sent to OpenAI during the conversation. The full session memory is not newly persisted. The reference asset script fetches the upstream demo assets at build time (same approach as V1.9), and the runtime package version is pinned. The test release uses the lab's headers (no CSP) rather than the earlier strict CSP, to avoid blocking the bundled worker/worklet; a restrictive CSP should be tested before production use. Do not make this public as a product until Flexatar licensing and security are verified.
+
+Validation: `npm run check` passes syntax checks and mocked session security tests; full build and iPhone WebRTC/animation integration have not been validated locally because npm registry access is unavailable here.
