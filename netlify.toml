@@ -1,6 +1,18 @@
 [build]
-  base = "ThisRealWorld-V1.5-Natural-Companion-STAGING"
-  publish = "public"
+  base = "Kara-V2.0-Awakened"
+  command = "npm run build"
+  publish = "dist"
 
 [functions]
   directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"
