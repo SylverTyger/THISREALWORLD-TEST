@@ -1,0 +1,6 @@
+[build]
+  base = "ThisRealWorld-V1.5-Natural-Companion-STAGING"
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
